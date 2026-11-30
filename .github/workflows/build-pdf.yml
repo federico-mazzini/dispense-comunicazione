@@ -37,6 +37,20 @@ jobs:
           path: dist/slide-comunicazione.pdf
           if-no-files-found: error
           retention-days: 30
+      - name: Carica la presentazione del capitolo 2
+        uses: actions/upload-artifact@v7
+        with:
+          name: slide-comunicazione-aziendale-pdf
+          path: dist/slide-comunicazione-aziendale.pdf
+          if-no-files-found: error
+          retention-days: 30
+      - name: Carica la presentazione del capitolo 3
+        uses: actions/upload-artifact@v7
+        with:
+          name: modalita-comunicazione-pdf
+          path: dist/modalita-comunicazione.pdf
+          if-no-files-found: error
+          retention-days: 30
       - name: Prepara i PDF per GitHub Pages
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
