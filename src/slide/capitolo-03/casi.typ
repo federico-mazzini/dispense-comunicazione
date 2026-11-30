@@ -81,8 +81,8 @@
     [Quanto sono importanti le parole per comprendere il messaggio?],
     [Perché, secondo te, questa comunicazione funziona anche senza mostrare i prodotti venduti?],
   ),
-  "https://www.dandad.org/work/d-ad-awards-archive/follow-the-arches",
-  [D&AD · Follow the Arches, 2018], immagine: "mcdonalds.png",
+  "https://www.adsoftheworld.com/campaigns/follow-the-arches",
+  [Ads of the World · Follow the Arches, 2018], immagine: "mcdonalds.png",
 )
 
 #caso(
