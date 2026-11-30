@@ -7,5 +7,5 @@
   [Linguaggi, interlocutori e tempi dello scambio comunicativo.],
 )
 
-#include "slide/capitolo-03/modalita.typ"
-#include "slide/capitolo-03/casi.typ"
+#include "capitolo-03/modalita.typ"
+#include "capitolo-03/casi.typ"

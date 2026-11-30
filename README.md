@@ -11,9 +11,9 @@ I collegamenti ai PDF aprono l’ultima versione pubblicata per la classe. I nuo
 
 | Capitolo | Dispense | Slide |
 | --- | --- | --- |
-| 1 — La comunicazione | [Sorgente](src/capitoli/01-la-comunicazione.typ) | [PDF pubblicato](https://federico-mazzini.github.io/dispense-comunicazione/slide-comunicazione.pdf) · [Sorgente](src/slide-comunicazione.typ) |
-| 2 — La comunicazione aziendale | [Sorgente](src/capitoli/02-la-comunicazione-aziendale.typ) | [PDF pubblicato](https://federico-mazzini.github.io/dispense-comunicazione/slide-comunicazione-aziendale.pdf) · [Sorgente](src/slide-comunicazione-aziendale.typ) |
-| 3 — Le modalità della comunicazione aziendale | [Sorgente](src/capitoli/03-le-modalita-della-comunicazione-aziendale.typ) | [PDF pubblicato](https://federico-mazzini.github.io/dispense-comunicazione/modalita-comunicazione.pdf) · [Sorgente](src/modalita-comunicazione.typ) |
+| 1 — La comunicazione | [Sorgente](src/dispense/capitoli/01-la-comunicazione.typ) | [PDF pubblicato](https://federico-mazzini.github.io/dispense-comunicazione/slide-comunicazione.pdf) · [Sorgente](src/slide/slide-comunicazione.typ) |
+| 2 — La comunicazione aziendale | [Sorgente](src/dispense/capitoli/02-la-comunicazione-aziendale.typ) | [PDF pubblicato](https://federico-mazzini.github.io/dispense-comunicazione/slide-comunicazione-aziendale.pdf) · [Sorgente](src/slide/slide-comunicazione-aziendale.typ) |
+| 3 — Le modalità della comunicazione aziendale | [Sorgente](src/dispense/capitoli/03-le-modalita-della-comunicazione-aziendale.typ) | [PDF pubblicato](https://federico-mazzini.github.io/dispense-comunicazione/modalita-comunicazione.pdf) · [Sorgente](src/slide/modalita-comunicazione.typ) |
 
 Le dispense raccolgono tutti e tre i capitoli in un unico PDF. Le slide di tutti e tre i capitoli sono incluse nella build e nella pubblicazione automatica.
 
@@ -49,9 +49,10 @@ In caso di errore, controllare i log dell’esecuzione.
 
 ## Struttura del progetto
 
-- `src/main.typ`: documento principale delle dispense.
-- `src/capitoli/`: teoria ed esempi dei tre capitoli.
-- `src/slide/`: slide teoriche, casi video e materiali dei capitoli 2 e 3.
+- `src/dispense/main.typ`: documento principale che raccoglie le dispense in un unico PDF.
+- `src/dispense/capitoli/`: un sorgente per ciascun capitolo, per aggiornare separatamente teoria ed esempi.
+- `src/slide/`: i tre documenti principali delle presentazioni.
+- `src/slide/capitolo-01/`, `capitolo-02/` e `capitolo-03/`: contenuti delle slide, suddivisi per capitolo; i casi video sono in `src/slide/capitolo-01/video/`.
 - `styles/template.typ` e `styles/slides.typ`: stili delle dispense e delle slide.
 - `assets/svg/` e `assets/video/`: illustrazioni e risorse video locali.
 - `scripts/build.sh`: compilazione dei PDF.
