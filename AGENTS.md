@@ -1,20 +1,69 @@
 # Istruzioni operative per l’agente
 
-- Compila sempre `src/dispense/main.typ`; i capitoli sono in `src/dispense/capitoli/` e il template comune in `styles/template.typ`.
-- Modifica i tre capitoli in `src/dispense/capitoli/`, che contengono la teoria e i 18 esempi. Non inventare contenuti, casi o fonti mancanti.
+## Struttura del progetto
+
+I sorgenti sono organizzati prima per percorso e poi per tipo di materiale.
+
+```text
+src/
+├── aziendale/
+│   ├── slide/
+│   └── dispense/
+└── tecnologie/
+    ├── slide/
+    └── dispense/
+```
+
+Le due cartelle di `tecnologie` contengono solo un file `.gitkeep` ciascuna. Le slide e le dispense dei due percorsi resteranno indipendenti. Per le quarte si potranno riprendere e adattare definizioni, immagini ed esempi delle terze, mantenendo coerenza concettuale, terminologica e grafica.
+
+- `src/aziendale/dispense/main.typ`: documento principale che raccoglie le dispense in un unico PDF.
+- `src/aziendale/dispense/capitoli/`: un sorgente per ciascun capitolo, per aggiornare separatamente teoria ed esempi.
+- `src/aziendale/slide/`: i tre documenti principali delle presentazioni.
+- `src/aziendale/slide/capitolo-01/`, `capitolo-02/` e `capitolo-03/`: contenuti delle slide, suddivisi per capitolo; i casi video sono in `src/aziendale/slide/capitolo-01/video/`.
+- `styles/template.typ` e `styles/slides.typ`: stili delle dispense e delle slide.
+- `assets/svg/` e `assets/video/`: illustrazioni e risorse video locali.
+- `scripts/build.sh`: compilazione dei PDF.
+- `.github/workflows/build-pdf.yml`: compilazione e pubblicazione su GitHub.
+
+### Materiali dei tre capitoli
+
+| Capitolo | Dispense | Slide |
+| --- | --- | --- |
+| 1 — La comunicazione | [Sorgente](src/aziendale/dispense/capitoli/01-la-comunicazione.typ) | [PDF pubblicato](https://federico-mazzini.github.io/dispense-comunicazione/slide-comunicazione.pdf) · [Sorgente](src/aziendale/slide/slide-comunicazione.typ) |
+| 2 — La comunicazione aziendale | [Sorgente](src/aziendale/dispense/capitoli/02-la-comunicazione-aziendale.typ) | [PDF pubblicato](https://federico-mazzini.github.io/dispense-comunicazione/slide-comunicazione-aziendale.pdf) · [Sorgente](src/aziendale/slide/slide-comunicazione-aziendale.typ) |
+| 3 — Le modalità della comunicazione aziendale | [Sorgente](src/aziendale/dispense/capitoli/03-le-modalita-della-comunicazione-aziendale.typ) | [PDF pubblicato](https://federico-mazzini.github.io/dispense-comunicazione/modalita-comunicazione.pdf) · [Sorgente](src/aziendale/slide/modalita-comunicazione.typ) |
+
+Le dispense raccolgono tutti e tre i capitoli in un unico PDF. Le slide di tutti e tre i capitoli sono incluse nella build e nella pubblicazione automatica.
+
+## Modifica dei materiali
+
+- Compila sempre `src/aziendale/dispense/main.typ`; i capitoli sono in `src/aziendale/dispense/capitoli/` e il template comune in `styles/template.typ`.
+- Modifica i tre capitoli in `src/aziendale/dispense/capitoli/`, che contengono la teoria e i 18 esempi. Non inventare contenuti, casi o fonti mancanti.
 - Usa gli SVG in `assets/svg/` con percorsi dalla radice, per esempio `/assets/svg/modello.svg`.
-- Aggiungi ogni nuovo capitolo a `src/dispense/main.typ` con `#include "capitoli/nome.typ"`. Mantieni gli stili e i componenti nel template.
-- Le slide teoriche del capitolo 1 sono in `src/slide/capitolo-01/`; i 9 casi video inclusi (17 slide) sono in `src/slide/capitolo-01/video/`. L’ordine delle 36 slide è definito in `src/slide/slide-comunicazione.typ`. Il template 16:9 è `styles/slides.typ`, che importa i colori delle dispense.
+- Aggiungi ogni nuovo capitolo a `src/aziendale/dispense/main.typ` con `#include "capitoli/nome.typ"`. Mantieni gli stili e i componenti nel template.
+- Le slide teoriche del capitolo 1 sono in `src/aziendale/slide/capitolo-01/`; i 9 casi video inclusi (17 slide) sono in `src/aziendale/slide/capitolo-01/video/`. L’ordine delle 36 slide è definito in `src/aziendale/slide/slide-comunicazione.typ`. Il template 16:9 è `styles/slides.typ`, che importa i colori delle dispense.
 - I casi 2–4 seguono la slide teorica 14; il caso 5 segue il primo assioma; il caso 1 segue il secondo assioma; i casi 7–8 seguono i rispettivi assiomi; i casi 9–10 seguono il quinto assioma con una slide di visione congiunta, una di domande comuni e una di analisi conclusiva. Conserva i file delle 20 slide teoriche. Le miniature locali e i riferimenti YouTube sono in `assets/video/`, con provenienza e metadati in `fonti.json`. La build non richiede accesso a YouTube.
-- Prima del commit, compila con Typst 0.15.1 e controlla visivamente tutte le pagine. Non versionare `dist/`.
+
+## Compilazione locale
+
+È richiesto **Typst 0.15.1**. Dalla radice del progetto:
 
 ```bash
 bash scripts/build.sh
 ```
 
-Output: `dist/dispense-comunicazione.pdf`, `dist/slide-comunicazione.pdf`, `dist/slide-comunicazione-aziendale.pdf` e `dist/modalita-comunicazione.pdf`.
+Lo script genera:
 
-Per compilare soltanto le slide: `typst compile --root . src/slide/slide-comunicazione.typ dist/slide-comunicazione.pdf`.
+- `dist/dispense-comunicazione.pdf` — dispense complete;
+- `dist/slide-comunicazione.pdf` — slide del capitolo 1;
+- `dist/slide-comunicazione-aziendale.pdf` — slide del capitolo 2;
+- `dist/modalita-comunicazione.pdf` — slide del capitolo 3.
+
+I PDF generati in `dist/` non devono essere versionati. La compilazione usa le miniature video locali e non richiede accesso a YouTube.
+
+Prima del commit controlla visivamente tutte le pagine.
+
+Per compilare soltanto le slide: `typst compile --root . src/aziendale/slide/slide-comunicazione.typ dist/slide-comunicazione.pdf`.
 
 ## Commit `[pdf]` e GitHub Action
 
@@ -26,6 +75,11 @@ git commit -m "[pdf] Aggiorna le dispense"
 git push origin main
 ```
 
-I push senza `[pdf]` nell’ultimo commit saltano il job di compilazione. È disponibile anche l’avvio manuale da **Actions → Compila PDF → Run workflow**.
+Quando l’esecuzione riesce, i PDF prodotti dallo script vengono pubblicati su GitHub Pages. Nella pagina dell’esecuzione sono inoltre disponibili per 30 giorni gli artifact:
 
-Scarica i PDF da **Actions → esecuzione riuscita → Artifacts**: `dispense-comunicazione-pdf` per le dispense, `slide-comunicazione-pdf` per le slide. Gli artifact sono conservati per 30 giorni. Se la compilazione fallisce, controlla i log: non vengono caricati nuovi PDF.
+- `dispense-comunicazione-pdf` — dispense complete;
+- `slide-comunicazione-pdf` — slide del capitolo 1;
+- `slide-comunicazione-aziendale-pdf` — slide del capitolo 2;
+- `modalita-comunicazione-pdf` — slide del capitolo 3.
+
+Per avviare il workflow manualmente usa **Actions → Compila PDF → Run workflow**. In caso di errore controlla i log. Nessun nuovo PDF viene pubblicato.
