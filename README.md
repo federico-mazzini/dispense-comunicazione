@@ -1,6 +1,6 @@
 # Tecnologie della comunicazione
 
-## Classi terze — Comunicazione aziendale
+## Comunicazione aziendale
 
 Dai fondamenti della comunicazione alle sue applicazioni in azienda, il percorso esplora come cambiano messaggi, canali e modalità in funzione degli obiettivi e dei destinatari.
 
@@ -11,7 +11,7 @@ Dai fondamenti della comunicazione alle sue applicazioni in azienda, il percorso
 - [**Slide capitolo 2 — La comunicazione aziendale**](https://federico-mazzini.github.io/dispense-comunicazione/slide-comunicazione-aziendale.pdf)
 - [**Slide capitolo 3 — Le modalità della comunicazione aziendale**](https://federico-mazzini.github.io/dispense-comunicazione/modalita-comunicazione.pdf)
 
-## Classi quarte — Tecnologie e trasformazione della comunicazione
+## Tecnologie e trasformazione della comunicazione
 
 Dalle prime tecnologie della comunicazione ai media digitali, il percorso esamina come sono cambiati la società e i rapporti tra le persone. Introduce allo studio di Internet, dei servizi di rete e dei sistemi informativi aziendali.
 

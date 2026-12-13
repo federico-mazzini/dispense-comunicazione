@@ -14,7 +14,7 @@ src/
     └── dispense/
 ```
 
-Le due cartelle di `tecnologie` contengono solo un file `.gitkeep` ciascuna. Le slide e le dispense dei due percorsi resteranno indipendenti. Per le quarte si potranno riprendere e adattare definizioni, immagini ed esempi delle terze, mantenendo coerenza concettuale, terminologica e grafica.
+Le due cartelle di `tecnologie` contengono solo un file `.gitkeep` ciascuna. Le slide e le dispense dei due percorsi resteranno indipendenti. Per il percorso `tecnologie` si potranno riprendere e adattare definizioni, immagini ed esempi del percorso `aziendale`, mantenendo coerenza concettuale, terminologica e grafica.
 
 - `src/aziendale/dispense/main.typ`: documento principale che raccoglie le dispense in un unico PDF.
 - `src/aziendale/dispense/capitoli/`: un sorgente per ciascun capitolo, per aggiornare separatamente teoria ed esempi.
