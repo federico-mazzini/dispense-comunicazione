@@ -2,14 +2,20 @@
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-mkdir -p dist
-# Rimuove solo gli output di questa build: un errore non lascia un vecchio PDF pubblicabile.
-rm -f dist/dispense-comunicazione.pdf dist/slide-comunicazione.pdf dist/slide-comunicazione-aziendale.pdf dist/modalita-comunicazione.pdf
-typst compile --root . src/aziendale/dispense/main.typ dist/dispense-comunicazione.pdf
-test -s dist/dispense-comunicazione.pdf
-typst compile --root . src/aziendale/slide/slide-comunicazione.typ dist/slide-comunicazione.pdf
-test -s dist/slide-comunicazione.pdf
-typst compile --root . src/aziendale/slide/slide-comunicazione-aziendale.typ dist/slide-comunicazione-aziendale.pdf
-test -s dist/slide-comunicazione-aziendale.pdf
-typst compile --root . src/aziendale/slide/modalita-comunicazione.typ dist/modalita-comunicazione.pdf
-test -s dist/modalita-comunicazione.pdf
+mkdir -p dist/aziendale dist/tecnologie
+
+compila() {
+  local sorgente="$1" destinazione="$2"
+  rm -f "$destinazione"
+  typst compile --root . "$sorgente" "$destinazione"
+  test -s "$destinazione"
+}
+
+compila src/aziendale/dispense/main.typ dist/aziendale/dispense-comunicazione.pdf
+for nome in slide-comunicazione slide-comunicazione-aziendale modalita-comunicazione; do
+  compila "src/aziendale/slide/$nome.typ" "dist/aziendale/$nome.pdf"
+done
+
+for nome in comunicazione-media-societa evoluzione-dei-media rivoluzione-digitale; do
+  compila "src/tecnologie/slide/$nome.typ" "dist/tecnologie/$nome.pdf"
+done

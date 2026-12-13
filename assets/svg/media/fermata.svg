@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 112">
+  <rect width="400" height="112" fill="#fbf4f3"/>
+  <path d="M0 94H400" stroke="#555" stroke-width="2"/>
+  <g stroke="#383434" stroke-width="3">
+    <rect x="12" y="13" width="216" height="70" rx="9" fill="#c00000"/>
+    <path fill="white" d="M22 23h39v29H22zM70 23h39v29H70zM118 23h39v29h-39zM174 23h43v58h-43z"/>
+    <path d="M195 23v58"/>
+    <circle cx="49" cy="82" r="12" fill="#555"/><circle cx="145" cy="82" r="12" fill="#555"/>
+    <path d="M259 93V16"/><rect x="241" y="8" width="36" height="23" fill="white"/>
+  </g>
+  <text x="259" y="24" font-size="12" text-anchor="middle" font-family="Libertinus Serif" font-weight="bold">BUS</text>
+  <g id="person">
+    <circle cx="308" cy="44" r="8" fill="#444"/>
+    <path stroke="#444" stroke-width="6" d="M302 71v22m12-22v22"/>
+    <rect x="298" y="54" width="19" height="22" rx="5" fill="#444"/>
+    <rect x="313" y="56" width="10" height="17" rx="4" fill="#c00000"/>
+  </g>
+  <use href="#person" x="35"/><use href="#person" x="68"/>
+</svg>

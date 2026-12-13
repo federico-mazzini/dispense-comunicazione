@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 112">
+  <rect width="400" height="112" fill="#fbf4f3"/>
+  <path fill="#686566" d="M0 44H400V112H0z"/>
+  <path fill="none" stroke="white" stroke-width="4" d="M20 105l50-53h282l48 53M107 105l25-53M200 105V52M290 105l-25-53"/>
+  <path stroke="#686566" stroke-width="11" d="M105 105l16-34m79 9V50m80 33-15-33M290 52H122"/>
+  <path stroke="#333" stroke-width="4" d="M57 71V15"/>
+  <rect x="38" y="6" width="38" height="38" fill="white" stroke="#333" stroke-width="2"/>
+  <text x="57" y="36" font-size="31" font-family="Libertinus Serif" font-weight="bold" text-anchor="middle">P</text>
+  <path stroke="#c00000" stroke-width="4" d="M38 44L76 6"/>
+  <g id="cone"><path fill="#c00000" d="M158 87l10-36 10 36zM154 86h28v5h-28z"/><path stroke="white" stroke-width="5" d="M163 71h10"/></g>
+  <use href="#cone" x="80"/><use href="#cone" x="158"/>
+</svg>

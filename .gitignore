@@ -3,3 +3,8 @@
 .DS_Store
 *.swp
 *.swo
+
+/src/tecnologie/PROGRAMMA.md
+/src/tecnologie/FONTI.md
+/src/tecnologie/fonti/
+/src/tecnologie/progettazione/
