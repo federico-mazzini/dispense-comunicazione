@@ -15,4 +15,8 @@ Dai fondamenti della comunicazione alle sue applicazioni in azienda, il percorso
 
 Dalle prime tecnologie della comunicazione ai media digitali, il percorso esamina come sono cambiati la società e i rapporti tra le persone. Introduce allo studio di Internet, dei servizi di rete e dei sistemi informativi aziendali.
 
-*Materiali in preparazione.*
+### Scarica i materiali in PDF
+
+- [**Slide — Il processo comunicativo e l’evoluzione dei media**](https://federico-mazzini.github.io/dispense-comunicazione/tecnologie/comunicazione-media-societa.pdf)
+- [**Slide — L’evoluzione dei media**](https://federico-mazzini.github.io/dispense-comunicazione/tecnologie/evoluzione-dei-media.pdf)
+- [**Slide — La rivoluzione digitale**](https://federico-mazzini.github.io/dispense-comunicazione/tecnologie/rivoluzione-digitale.pdf)

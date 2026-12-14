@@ -51,11 +51,17 @@ jobs:
           path: dist/aziendale/modalita-comunicazione.pdf
           if-no-files-found: error
           retention-days: 30
+      - name: Raccogli i PDF dei due percorsi per GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p public/tecnologie
+          cp dist/aziendale/*.pdf public/
+          cp dist/tecnologie/*.pdf public/tecnologie/
       - name: Prepara i PDF per GitHub Pages
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/aziendale
+          path: public
 
   publish:
     name: Pubblica i PDF

@@ -78,7 +78,7 @@ git commit -m "[pdf] Aggiorna le dispense"
 git push origin main
 ```
 
-Quando l’esecuzione riesce, i PDF di `dist/aziendale/` vengono pubblicati su GitHub Pages. Nella pagina dell’esecuzione sono inoltre disponibili per 30 giorni gli artifact:
+Quando l’esecuzione riesce, GitHub Pages pubblica i PDF di `dist/aziendale/` alla radice del sito e quelli di `dist/tecnologie/` in `tecnologie/`. Nella pagina dell’esecuzione sono inoltre disponibili per 30 giorni gli artifact:
 
 - `dispense-comunicazione-pdf` — dispense complete;
 - `slide-comunicazione-pdf` — slide del capitolo 1;
