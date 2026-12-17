@@ -8,7 +8,7 @@
   [Ross continua a ripetere di stare bene, ma il tono della voce, le espressioni facciali e il comportamento sembrano comunicare qualcosa di diverso.],
   (
     [Qual è il contenuto letterale delle parole di Ross?],
-    [Quali segnali non verbali e paraverbali suggeriscono un significato differente?],
+    [Cosa nella comunicazione di Ross suggerisce un significato differente?],
     [Quale messaggio percepiamo osservando la scena nel suo complesso?],
   ),
 )
